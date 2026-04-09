@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Outre Fashion – Premium Tailoring Lahore</title>
+  <meta name="description" content="Outre Fashion – Lahore's finest shalwar kameez and formal suit tailoring at Liberty Market. Book your appointment today."/>
+  <meta name="keywords" content="shalwar kameez tailoring Lahore, best tailor Lahore, Outre Fashion, Liberty Market tailor, men suits Lahore"/>
+  <meta name="robots" content="index, follow"/>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Georgia',serif;color:#1a1208;background:#fff;}
+
+    /* NAV */
+    nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 3rem;border-bottom:0.5px solid #e0d5c5;background:#fff;position:sticky;top:0;z-index:200;}
+    .nav-logo{font-size:22px;letter-spacing:7px;color:#B8860B;cursor:pointer;}
+    .nav-links{display:flex;gap:2.5rem;align-items:center;}
+    .nav-links a{font-size:11px;letter-spacing:2.5px;color:#555;text-decoration:none;cursor:pointer;transition:color 0.2s;font-family:'Arial',sans-serif;}
+    .nav-links a:hover,.nav-links a.active{color:#B8860B;}
+    .nav-cta{background:#B8860B;color:#fff !important;padding:8px 20px;border-radius:2px;letter-spacing:2px !important;}
+    .nav-cta:hover{opacity:0.85;}
+
+    /* PAGES */
+    .page{display:none;}
+    .page.active{display:block;}
+
+    /* DIVIDER */
+    .divider{width:50px;height:1px;background:#B8860B;margin:1rem auto;}
+    .divider-left{margin:1rem 0;}
+
+    /* HERO */
+    .hero{background:#1a1208;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5rem 2rem;position:relative;overflow:hidden;}
+    .hero::before{content:'OUTRE';position:absolute;font-size:220px;color:rgba(184,134,11,0.04);letter-spacing:20px;font-family:'Georgia',serif;pointer-events:none;}
+    .hero-tag{font-size:10px;letter-spacing:6px;color:#B8860B;margin-bottom:1.5rem;font-family:'Arial',sans-serif;}
+    .hero-title{font-size:58px;font-weight:400;color:#f5ede0;letter-spacing:10px;margin-bottom:1.2rem;line-height:1.15;}
+    .hero-sub{font-size:13px;color:#c9b89a;letter-spacing:2px;margin-bottom:3rem;max-width:440px;line-height:2;font-family:'Arial',sans-serif;}
+    .hero-btns{display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;}
+    .btn-gold{border:1px solid #B8860B;color:#B8860B;padding:14px 40px;font-size:10px;letter-spacing:3px;background:transparent;cursor:pointer;transition:all 0.3s;font-family:'Arial',sans-serif;}
+    .btn-gold:hover{background:#B8860B;color:#1a1208;}
+    .btn-dark{border:1px solid #f5ede0;color:#f5ede0;padding:14px 40px;font-size:10px;letter-spacing:3px;background:transparent;cursor:pointer;transition:all 0.3s;font-family:'Arial',sans-serif;}
+    .btn-dark:hover{background:#f5ede0;color:#1a1208;}
+
+    /* STATS BAR */
+    .stats-bar{background:#f8f3eb;border-bottom:0.5px solid #e0d5c5;display:flex;justify-content:center;gap:0;flex-wrap:wrap;}
+    .stat-item{padding:1.8rem 3rem;text-align:center;border-right:0.5px solid #e0d5c5;}
+    .stat-item:last-child{border-right:none;}
+    .stat-n{font-size:28px;color:#B8860B;font-weight:400;}
+    .stat-l{font-size:9px;letter-spacing:3px;color:#999;margin-top:4px;font-family:'Arial',sans-serif;}
+
+    /* SECTIONS */
+    .section-wrap{padding:5rem 3rem;}
+    .section-tag{font-size:10px;letter-spacing:6px;color:#B8860B;text-align:center;font-family:'Arial',sans-serif;}
+    .section-title{font-size:32px;font-weight:400;text-align:center;letter-spacing:4px;margin-top:0.3rem;}
+    .section-sub{text-align:center;color:#666;font-size:14px;max-width:520px;margin:1rem auto 3rem;line-height:1.9;font-family:'Arial',sans-serif;}
+
+    /* HOME — WHY US */
+    .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;max-width:1000px;margin:0 auto;}
+    .feature-card{text-align:center;padding:2.5rem 1.5rem;border:0.5px solid #e0d5c5;border-radius:4px;transition:border-color 0.3s,transform 0.3s;}
+    .feature-card:hover{border-color:#B8860B;transform:translateY(-4px);}
+    .feature-icon{font-size:32px;margin-bottom:1.2rem;}
+    .feature-name{font-size:12px;letter-spacing:3px;font-family:'Arial',sans-serif;font-weight:600;margin-bottom:0.7rem;}
+    .feature-desc{font-size:13px;color:#666;line-height:1.8;font-family:'Arial',sans-serif;}
+
+    /* HOME — TESTIMONIAL STRIP */
+    .testimonial-strip{background:#1a1208;padding:4rem 3rem;text-align:center;}
+    .testimonial-strip blockquote{font-size:18px;color:#f5ede0;letter-spacing:1px;line-height:1.9;max-width:700px;margin:0 auto 1.5rem;font-style:italic;}
+    .testimonial-strip cite{font-size:11px;letter-spacing:3px;color:#B8860B;font-family:'Arial',sans-serif;font-style:normal;}
+
+    /* HOME — CTA BANNER */
+    .cta-banner{background:#f8f3eb;border-top:0.5px solid #e0d5c5;border-bottom:0.5px solid #e0d5c5;padding:4rem 3rem;text-align:center;}
+    .cta-banner h2{font-size:28px;letter-spacing:4px;font-weight:400;margin-bottom:1rem;}
+    .cta-banner p{font-size:13px;color:#666;font-family:'Arial',sans-serif;letter-spacing:1px;margin-bottom:2rem;}
+    .btn-gold-solid{background:#B8860B;color:#fff;border:none;padding:15px 44px;font-size:10px;letter-spacing:3px;cursor:pointer;font-family:'Arial',sans-serif;transition:opacity 0.2s;}
+    .btn-gold-solid:hover{opacity:0.85;}
+
+    /* SERVICES PAGE */
+    .services-hero{background:#1a1208;padding:5rem 3rem;text-align:center;}
+    .services-hero h1{font-size:44px;color:#f5ede0;letter-spacing:8px;font-weight:400;margin-bottom:1rem;}
+    .services-hero p{font-size:13px;color:#c9b89a;letter-spacing:2px;font-family:'Arial',sans-serif;max-width:500px;margin:0 auto;}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;max-width:1100px;margin:0 auto;}
+    .service-card{border:0.5px solid #e0d5c5;border-radius:4px;overflow:hidden;transition:border-color 0.3s,transform 0.3s;}
+    .service-card:hover{border-color:#B8860B;transform:translateY(-4px);}
+    .service-top{background:#f8f3eb;padding:2.5rem;text-align:center;border-bottom:0.5px solid #e0d5c5;}
+    .service-icon{font-size:36px;margin-bottom:1rem;}
+    .service-name{font-size:12px;letter-spacing:3px;font-weight:600;font-family:'Arial',sans-serif;}
+    .service-body{padding:1.5rem;}
+    .service-desc{font-size:13px;color:#666;line-height:1.8;font-family:'Arial',sans-serif;margin-bottom:1.2rem;}
+    .service-price{font-size:16px;color:#B8860B;font-family:'Arial',sans-serif;margin-bottom:1rem;}
+    .service-features{list-style:none;}
+    .service-features li{font-size:12px;color:#555;font-family:'Arial',sans-serif;padding:5px 0;border-bottom:0.5px solid #f0ebe0;letter-spacing:0.5px;}
+    .service-features li::before{content:'— ';color:#B8860B;}
+    .process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;max-width:1000px;margin:0 auto;border:0.5px solid #e0d5c5;}
+    .process-step{padding:2.5rem 2rem;text-align:center;border-right:0.5px solid #e0d5c5;position:relative;}
+    .process-step:last-child{border-right:none;}
+    .step-num{font-size:36px;color:#B8860B;opacity:0.4;font-weight:400;margin-bottom:0.5rem;}
+    .step-name{font-size:12px;letter-spacing:2px;font-weight:600;font-family:'Arial',sans-serif;margin-bottom:0.5rem;}
+    .step-desc{font-size:12px;color:#666;font-family:'Arial',sans-serif;line-height:1.7;}
+
+    /* ABOUT PAGE */
+    .about-hero{background:#1a1208;padding:5rem 3rem;text-align:center;}
+    .about-hero h1{font-size:44px;color:#f5ede0;letter-spacing:8px;font-weight:400;margin-bottom:1rem;}
+    .about-hero p{font-size:13px;color:#c9b89a;letter-spacing:2px;font-family:'Arial',sans-serif;}
+    .about-story{display:grid;grid-template-columns:1fr 1fr;gap:5rem;max-width:1000px;margin:0 auto;align-items:center;}
+    .about-visual{background:#f8f3eb;border:0.5px solid #e0d5c5;border-radius:4px;height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+    .about-visual-logo{font-size:44px;letter-spacing:12px;color:#B8860B;}
+    .about-visual-sub{font-size:10px;letter-spacing:5px;color:#aaa;margin-top:0.5rem;font-family:'Arial',sans-serif;}
+    .about-visual-line{width:40px;height:1px;background:#B8860B;margin:1.5rem auto;}
+    .about-visual-tagline{font-size:11px;letter-spacing:3px;color:#B8860B;font-family:'Arial',sans-serif;}
+    .about-text h2{font-size:28px;letter-spacing:3px;font-weight:400;margin-bottom:1.5rem;}
+    .about-text p{font-size:14px;color:#555;line-height:1.9;font-family:'Arial',sans-serif;margin-bottom:1rem;}
+    .about-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;}
+    .about-stat{text-align:center;padding:1.2rem;border:0.5px solid #e0d5c5;}
+    .about-stat-n{font-size:26px;color:#B8860B;}
+    .about-stat-l{font-size:9px;letter-spacing:2px;color:#999;font-family:'Arial',sans-serif;margin-top:4px;}
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;max-width:900px;margin:0 auto;}
+    .team-card{text-align:center;border:0.5px solid #e0d5c5;padding:2.5rem 1.5rem;border-radius:4px;}
+    .team-avatar{width:70px;height:70px;border-radius:50%;background:#f8f3eb;border:2px solid #B8860B;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-size:22px;color:#B8860B;font-family:'Arial',sans-serif;font-weight:600;}
+    .team-name{font-size:13px;letter-spacing:2px;font-weight:600;font-family:'Arial',sans-serif;margin-bottom:0.3rem;}
+    .team-role{font-size:11px;letter-spacing:1.5px;color:#B8860B;font-family:'Arial',sans-serif;margin-bottom:0.8rem;}
+    .team-desc{font-size:12px;color:#666;font-family:'Arial',sans-serif;line-height:1.7;}
+    .values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;max-width:1000px;margin:0 auto;}
+    .value-card{padding:2rem;border-left:2px solid #B8860B;background:#f8f3eb;}
+    .value-title{font-size:12px;letter-spacing:3px;font-weight:600;font-family:'Arial',sans-serif;margin-bottom:0.7rem;}
+    .value-desc{font-size:13px;color:#666;font-family:'Arial',sans-serif;line-height:1.8;}
+
+    /* CONTACT PAGE */
+    .contact-hero{background:#1a1208;padding:5rem 3rem;text-align:center;}
+    .contact-hero h1{font-size:44px;color:#f5ede0;letter-spacing:8px;font-weight:400;margin-bottom:1rem;}
+    .contact-hero p{font-size:13px;color:#c9b89a;letter-spacing:2px;font-family:'Arial',sans-serif;}
+    .contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;max-width:1000px;margin:0 auto;}
+    .contact-info h3,.contact-form-box h3{font-size:12px;letter-spacing:4px;font-family:'Arial',sans-serif;font-weight:600;margin-bottom:2rem;color:#B8860B;}
+    .info-item{display:flex;gap:1rem;margin-bottom:1.5rem;align-items:flex-start;}
+    .info-icon{width:40px;height:40px;border:0.5px solid #B8860B;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px;}
+    .info-label{font-size:9px;letter-spacing:3px;color:#999;font-family:'Arial',sans-serif;margin-bottom:4px;}
+    .info-value{font-size:14px;font-family:'Arial',sans-serif;color:#333;line-height:1.6;}
+    .info-value a{color:#B8860B;text-decoration:none;}
+    .map-wrap{margin-top:2rem;border:0.5px solid #e0d5c5;border-radius:4px;overflow:hidden;height:200px;}
+    .map-wrap iframe{width:100%;height:100%;border:none;}
+    .map-link{display:inline-block;margin-top:10px;font-size:11px;color:#B8860B;font-family:'Arial',sans-serif;letter-spacing:1px;text-decoration:none;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+    .form-group{margin-bottom:1rem;}
+    .form-group label{display:block;font-size:9px;letter-spacing:3px;color:#999;font-family:'Arial',sans-serif;margin-bottom:6px;}
+    .form-group input,.form-group textarea,.form-group select{width:100%;padding:12px 14px;border:0.5px solid #e0d5c5;background:#faf8f4;color:#1a1208;font-size:13px;font-family:'Arial',sans-serif;outline:none;transition:border-color 0.2s;border-radius:2px;}
+    .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:#B8860B;}
+    .form-group textarea{height:110px;resize:none;}
+    .whatsapp-btn{width:100%;padding:15px;background:#25D366;color:#fff;border:none;font-size:11px;letter-spacing:3px;cursor:pointer;font-family:'Arial',sans-serif;transition:opacity 0.2s;border-radius:2px;display:flex;align-items:center;justify-content:center;gap:10px;}
+    .whatsapp-btn:hover{opacity:0.88;}
+    .success-msg{display:none;background:#f0f9f4;border:0.5px solid #25D366;border-radius:4px;padding:1rem 1.5rem;margin-top:1rem;font-size:13px;color:#1a7a40;font-family:'Arial',sans-serif;text-align:center;}
+
+    /* WHATSAPP FLOAT */
+    .wa-float{position:fixed;bottom:28px;right:28px;z-index:999;background:#25D366;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform 0.2s;box-shadow:0 4px 16px rgba(37,211,102,0.3);}
+    .wa-float:hover{transform:scale(1.1);}
+    .wa-float svg{width:28px;height:28px;fill:#fff;}
+    .wa-tooltip{position:fixed;bottom:38px;right:94px;background:#1a1208;color:#fff;font-size:11px;padding:7px 14px;border-radius:20px;font-family:'Arial',sans-serif;white-space:nowrap;letter-spacing:1px;z-index:998;}
+
+    /* FOOTER */
+    footer{background:#1a1208;padding:3rem;text-align:center;}
+    .footer-logo{font-size:20px;letter-spacing:7px;color:#B8860B;margin-bottom:0.8rem;}
+    .footer-links{display:flex;justify-content:center;gap:2rem;margin-bottom:1.2rem;flex-wrap:wrap;}
+    .footer-links a{font-size:10px;letter-spacing:2px;color:#c9b89a;text-decoration:none;font-family:'Arial',sans-serif;cursor:pointer;}
+    .footer-links a:hover{color:#B8860B;}
+    .footer-text{font-size:11px;color:#5a4a30;letter-spacing:1px;font-family:'Arial',sans-serif;}
+
+    @media(max-width:768px){
+      nav{padding:1rem 1.2rem;}
+      .nav-links{gap:1rem;}
+      .nav-links a{font-size:10px;letter-spacing:1px;}
+      .hero-title{font-size:34px;letter-spacing:5px;}
+      .section-wrap{padding:3.5rem 1.5rem;}
+      .about-story,.contact-grid{grid-template-columns:1fr;gap:2.5rem;}
+      .form-row{grid-template-columns:1fr;}
+      .stat-item{padding:1.2rem 1.5rem;}
+      .process-grid{grid-template-columns:1fr 1fr;}
+      .process-step{border-right:none;border-bottom:0.5px solid #e0d5c5;}
+      .wa-tooltip{display:none;}
+      .services-hero h1,.about-hero h1,.contact-hero h1{font-size:30px;letter-spacing:5px;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-tooltip">Chat with us</div>
+<a class="wa-float" href="https://wa.me/923224963325" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 0C7.163 0 0 7.163 0 16c0 2.833.738 5.493 2.031 7.808L0 32l8.418-2.007A15.93 15.93 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 01-6.784-1.856l-.486-.29-5.002 1.193 1.224-4.874-.318-.5A13.267 13.267 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.927c-.398-.199-2.352-1.161-2.717-1.293-.365-.133-.63-.199-.896.199-.265.398-1.029 1.293-1.261 1.558-.232.266-.465.299-.863.1-.398-.2-1.681-.62-3.202-1.977-1.183-1.056-1.982-2.36-2.214-2.758-.232-.398-.025-.613.174-.811.179-.178.398-.465.597-.697.199-.232.265-.398.398-.664.133-.265.066-.498-.033-.697-.1-.199-.896-2.159-1.228-2.957-.323-.776-.651-.671-.896-.683l-.763-.013c-.265 0-.696.1-1.061.498-.365.398-1.394 1.361-1.394 3.32s1.427 3.852 1.626 4.117c.199.265 2.808 4.287 6.803 6.013.951.411 1.693.656 2.271.839.954.303 1.823.26 2.51.158.766-.114 2.352-.961 2.684-1.889.332-.928.332-1.724.232-1.889-.099-.166-.365-.265-.763-.464z"/>
+  </svg>
+</a>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">OUTRE</div>
+  <div class="nav-links">
+    <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+    <a onclick="showPage('services')" id="nav-services">Services</a>
+    <a onclick="showPage('about')" id="nav-about">About</a>
+    <a onclick="showPage('contact')" id="nav-contact" class="nav-cta">Book Now</a>
+  </div>
+</nav>
+
+<!-- ===================== HOME PAGE ===================== -->
+<div id="page-home" class="page active">
+
+  <div class="hero">
+    <div class="hero-tag">LAHORE &middot; LIBERTY MARKET &middot; EST. PAKISTAN</div>
+    <div class="divider"></div>
+    <h1 class="hero-title">OUTRE<br>FASHION</h1>
+    <p class="hero-sub">Where precision meets elegance. Lahore's most trusted name in premium shalwar kameez and bespoke tailoring.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="showPage('services')">OUR SERVICES</button>
+      <button class="btn-dark" onclick="showPage('contact')">BOOK APPOINTMENT</button>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-n">415+</div><div class="stat-l">REVIEWS</div></div>
+    <div class="stat-item"><div class="stat-n">3.9★</div><div class="stat-l">RATING</div></div>
+    <div class="stat-item"><div class="stat-n">7+</div><div class="stat-l">YEARS</div></div>
+    <div class="stat-item"><div class="stat-n">100%</div><div class="stat-l">HANDCRAFTED</div></div>
+  </div>
+
+  <div class="section-wrap">
+    <div class="section-tag">WHY CHOOSE US</div>
+    <div class="divider"></div>
+    <h2 class="section-title">THE OUTRE DIFFERENCE</h2>
+    <p class="section-sub">Every garment is a testament to our commitment to perfection, crafted with decades of tailoring expertise.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">✂️</div>
+        <div class="feature-name">MASTER CRAFTSMANSHIP</div>
+        <div class="feature-desc">Led by Master Aneeq, our tailors bring unmatched precision to every stitch and seam.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📐</div>
+        <div class="feature-name">PERFECT FIT GUARANTEE</div>
+        <div class="feature-desc">Precise measurements taken by our experts to ensure every garment fits flawlessly.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧵</div>
+        <div class="feature-name">PREMIUM FABRICS</div>
+        <div class="feature-desc">Only the finest materials selected for your garments, sourced from trusted suppliers.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <div class="feature-name">TRUSTED BRAND</div>
+        <div class="feature-desc">Known across all of Pakistan as a benchmark for quality men's tailoring since establishment.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="testimonial-strip">
+    <div class="divider"></div>
+    <blockquote>"The fitting was perfect, and Master Aneeq Bhai took precise measurements to ensure a comfortable fit. The stitching was top-notch."</blockquote>
+    <cite>— ZAIN JOIYA, VERIFIED CUSTOMER</cite>
+  </div>
+
+  <div class="cta-banner">
+    <div class="divider"></div>
+    <h2>READY TO BE MEASURED?</h2>
+    <p>Visit us at Liberty Market or book your consultation via WhatsApp today.</p>
+    <button class="btn-gold-solid" onclick="showPage('contact')">BOOK YOUR APPOINTMENT</button>
+  </div>
+
+</div>
+
+<!-- ===================== SERVICES PAGE ===================== -->
+<div id="page-services" class="page">
+
+  <div class="services-hero">
+    <div class="section-tag">WHAT WE OFFER</div>
+    <div class="divider"></div>
+    <h1>OUR SERVICES</h1>
+    <p>Bespoke tailoring for the modern Pakistani gentleman</p>
+  </div>
+
+  <div class="section-wrap">
+    <div class="section-tag">TAILORING SERVICES</div>
+    <div class="divider"></div>
+    <h2 class="section-title">CRAFTED FOR YOU</h2>
+    <p class="section-sub">Each service is delivered with meticulous attention to detail, ensuring you look and feel your absolute best.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-top">
+          <div class="service-icon">👔</div>
+          <div class="service-name">SHALWAR KAMEEZ</div>
+        </div>
+        <div class="service-body">
+          <div class="service-desc">Our signature service. Classic and contemporary shalwar kameez tailored to perfection for every occasion.</div>
+          <div class="service-price">Premium Pricing</div>
+          <ul class="service-features">
+            <li>Full body measurements</li>
+            <li>Fabric consultation</li>
+            <li>Design selection</li>
+            <li>Free minor alterations</li>
+          </ul>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-top">
+          <div class="service-icon">🧥</div>
+          <div class="service-name">FORMAL SUITS</div>
+        </div>
+        <div class="service-body">
+          <div class="service-desc">Bespoke formal wear for weddings, Eid celebrations, and corporate occasions. Crafted for distinction.</div>
+          <div class="service-price">Custom Quote</div>
+          <ul class="service-features">
+            <li>Wedding & Eid suits</li>
+            <li>Corporate wear</li>
+            <li>Sherwani styling</li>
+            <li>Lining & finishing options</li>
+          </ul>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-top">
+          <div class="service-icon">✂️</div>
+          <div class="service-name">ALTERATIONS</div>
+        </div>
+        <div class="service-body">
+          <div class="service-desc">Expert amendments to your existing garments. We restore, resize, and refine with the same care as a new piece.</div>
+          <div class="service-price">On Request</div>
+          <ul class="service-features">
+            <li>Resizing & fitting</li>
+            <li>Collar & cuff repairs</li>
+            <li>Length adjustments</li>
+            <li>Stitch repair</li>
+          </ul>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-top">
+          <div class="service-icon">🧵</div>
+          <div class="service-name">DESIGN CONSULTATION</div>
+        </div>
+        <div class="service-body">
+          <div class="service-desc">Not sure what style suits you? Our experts guide you through designs, fabrics, and cuts tailored to your personality.</div>
+          <div class="service-price">Included Free</div>
+          <ul class="service-features">
+            <li>Style guidance</li>
+            <li>Fabric selection</li>
+            <li>Colour matching</li>
+            <li>Occasion-based advice</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:#f8f3eb;padding:5rem 3rem;border-top:0.5px solid #e0d5c5;">
+    <div class="section-tag">HOW IT WORKS</div>
+    <div class="divider"></div>
+    <h2 class="section-title">OUR PROCESS</h2>
+    <p class="section-sub">From your first visit to the final fitting — a seamless experience designed around you.</p>
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-name">CONSULTATION</div>
+        <div class="step-desc">Visit us or book via WhatsApp. Discuss your requirements, occasion, and preferences.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-name">MEASUREMENTS</div>
+        <div class="step-desc">Master Aneeq takes precise body measurements to ensure a perfect custom fit.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-name">CRAFTING</div>
+        <div class="step-desc">Your garment is carefully cut, stitched and finished by our expert tailors.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-name">DELIVERY</div>
+        <div class="step-desc">Collect your garment. Final adjustments made until you are completely satisfied.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-banner">
+    <div class="divider"></div>
+    <h2>READY TO GET STARTED?</h2>
+    <p>Book your consultation today and experience tailoring at its finest.</p>
+    <button class="btn-gold-solid" onclick="showPage('contact')">BOOK NOW</button>
+  </div>
+
+</div>
+
+<!-- ===================== ABOUT PAGE ===================== -->
+<div id="page-about" class="page">
+
+  <div class="about-hero">
+    <div class="section-tag">OUR STORY</div>
+    <div class="divider"></div>
+    <h1>ABOUT OUTRE</h1>
+    <p>A legacy of craftsmanship in the heart of Lahore</p>
+  </div>
+
+  <div class="section-wrap">
+    <div class="about-story">
+      <div class="about-visual">
+        <div class="about-visual-logo">OUTRE</div>
+        <div class="about-visual-line"></div>
+        <div class="about-visual-sub">EST. LAHORE, PAKISTAN</div>
+        <div style="height:1rem"></div>
+        <div class="about-visual-tagline">PRECISION · ELEGANCE · TRUST</div>
+      </div>
+      <div class="about-text">
+        <div class="section-tag" style="text-align:left;">WHO WE ARE</div>
+        <div class="divider divider-left"></div>
+        <h2>CRAFTED WITH PASSION</h2>
+        <p>Outre Fashion has been a cornerstone of premium menswear tailoring in Lahore. Nestled in the heart of Liberty Market — near the iconic Saleem Fabrics — we have been dressing Pakistan's finest gentlemen for over seven years.</p>
+        <p>What began as a commitment to quality has grown into a brand recognized across Pakistan. Every garment that leaves our atelier carries the hallmark of precision, pride, and passion.</p>
+        <p>Our name is synonymous with trust. Customers return season after season, knowing that at Outre, their expectations will not just be met — they will be exceeded.</p>
+        <div class="about-stats-row">
+          <div class="about-stat"><div class="about-stat-n">415+</div><div class="about-stat-l">REVIEWS</div></div>
+          <div class="about-stat"><div class="about-stat-n">3.9★</div><div class="about-stat-l">RATING</div></div>
+          <div class="about-stat"><div class="about-stat-n">7+</div><div class="about-stat-l">YEARS</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:#f8f3eb;border-top:0.5px solid #e0d5c5;border-bottom:0.5px solid #e0d5c5;padding:5rem 3rem;">
+    <div class="section-tag">OUR TEAM</div>
+    <div class="divider"></div>
+    <h2 class="section-title">THE MASTERS BEHIND THE CRAFT</h2>
+    <p class="section-sub">Our tailors bring decades of combined experience to every single garment.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">MA</div>
+        <div class="team-name">MASTER ANEEQ</div>
+        <div class="team-role">HEAD TAILOR & FOUNDER</div>
+        <div class="team-desc">The heart of Outre Fashion. Master Aneeq's precise measurements and expert eye for fit have earned him a legendary reputation in Lahore.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">DT</div>
+        <div class="team-name">DESIGN TEAM</div>
+        <div class="team-role">STYLE CONSULTANTS</div>
+        <div class="team-desc">Our consultants guide customers through fabric selection, design choices, and occasion-appropriate styling with warmth and expertise.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">AT</div>
+        <div class="team-name">ALTERATION EXPERTS</div>
+        <div class="team-role">FINISHING SPECIALISTS</div>
+        <div class="team-desc">Dedicated specialists who ensure every garment — new or old — leaves our atelier in immaculate condition.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-wrap">
+    <div class="section-tag">OUR VALUES</div>
+    <div class="divider"></div>
+    <h2 class="section-title">WHAT WE STAND FOR</h2>
+    <p class="section-sub">The principles that have guided us from day one and continue to define every garment we create.</p>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-title">PRECISION</div>
+        <div class="value-desc">Every measurement, every cut, every stitch is executed with unwavering attention to detail.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-title">QUALITY</div>
+        <div class="value-desc">We never compromise on materials or craftsmanship. Your garment deserves the very best.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-title">TRUST</div>
+        <div class="value-desc">Built over years of honest service. Our customers return because we deliver on every promise.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-title">ELEGANCE</div>
+        <div class="value-desc">Timeless style that transcends trends. We dress you for confidence, today and always.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== CONTACT PAGE ===================== -->
+<div id="page-contact" class="page">
+
+  <div class="contact-hero">
+    <div class="section-tag">GET IN TOUCH</div>
+    <div class="divider"></div>
+    <h1>CONTACT US</h1>
+    <p>Visit us or book your appointment via WhatsApp</p>
+  </div>
+
+  <div class="section-wrap">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>OUR DETAILS</h3>
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">LOCATION</div>
+            <div class="info-value">Liberty Market, Near Saleem Fabrics,<br>Basement, Lahore, Pakistan</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div>
+            <div class="info-label">WHATSAPP / PHONE</div>
+            <div class="info-value"><a href="https://wa.me/923224963325">+92 322 4963325</a></div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">✉</div>
+          <div>
+            <div class="info-label">EMAIL</div>
+            <div class="info-value"><a href="mailto:haseebdiyal75@gmail.com">haseebdiyal75@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div>
+            <div class="info-label">OPENING HOURS</div>
+            <div class="info-value">Monday – Saturday: 10:00 AM – 9:00 PM<br>Sunday: Closed</div>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <iframe src="https://maps.google.com/maps?q=Outre+Fashion+Liberty+Market+Lahore&output=embed" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <a class="map-link" href="https://maps.app.goo.gl/9jAjBfSb2T6AsPCj8" target="_blank">Open in Google Maps →</a>
+      </div>
+
+      <div class="contact-form-box">
+        <h3>BOOK A CONSULTATION</h3>
+        <p style="font-size:13px;color:#666;font-family:'Arial',sans-serif;margin-bottom:1.5rem;line-height:1.8;">Fill in your details below and click the button — your information will be sent directly to our WhatsApp so we can confirm your appointment.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>FULL NAME</label>
+            <input type="text" id="f-name" placeholder="e.g. Ahmed Khan"/>
+          </div>
+          <div class="form-group">
+            <label>PHONE NUMBER</label>
+            <input type="tel" id="f-phone" placeholder="+92 300 0000000"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>SELECT SERVICE</label>
+          <select id="f-service">
+            <option value="">Choose a service...</option>
+            <option>Shalwar Kameez</option>
+            <option>Formal Suit</option>
+            <option>Alteration / Amendment</option>
+            <option>Design Consultation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>PREFERRED DATE / TIME</label>
+          <input type="text" id="f-date" placeholder="e.g. Saturday afternoon"/>
+        </div>
+        <div class="form-group">
+          <label>ADDITIONAL NOTES</label>
+          <textarea id="f-notes" placeholder="Any special requests, fabric preferences, occasion details..."></textarea>
+        </div>
+        <button class="whatsapp-btn" onclick="sendToWhatsApp()">
+          <svg width="18" height="18" viewBox="0 0 32 32" fill="white"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.833.738 5.493 2.031 7.808L0 32l8.418-2.007A15.93 15.93 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 01-6.784-1.856l-.486-.29-5.002 1.193 1.224-4.874-.318-.5A13.267 13.267 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.927c-.398-.199-2.352-1.161-2.717-1.293-.365-.133-.63-.199-.896.199-.265.398-1.029 1.293-1.261 1.558-.232.266-.465.299-.863.1-.398-.2-1.681-.62-3.202-1.977-1.183-1.056-1.982-2.36-2.214-2.758-.232-.398-.025-.613.174-.811.179-.178.398-.465.597-.697.199-.232.265-.398.398-.664.133-.265.066-.498-.033-.697-.1-.199-.896-2.159-1.228-2.957-.323-.776-.651-.671-.896-.683l-.763-.013c-.265 0-.696.1-1.061.498-.365.398-1.394 1.361-1.394 3.32s1.427 3.852 1.626 4.117c.199.265 2.808 4.287 6.803 6.013.951.411 1.693.656 2.271.839.954.303 1.823.26 2.51.158.766-.114 2.352-.961 2.684-1.889.332-.928.332-1.724.232-1.889-.099-.166-.365-.265-.763-.464z"/></svg>
+          SEND BOOKING VIA WHATSAPP
+        </button>
+        <div class="success-msg" id="success-msg">
+          Your booking details have been sent! We will confirm your appointment shortly on WhatsApp.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">OUTRE</div>
+  <div class="footer-links">
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('services')">Services</a>
+    <a onclick="showPage('about')">About</a>
+    <a onclick="showPage('contact')">Contact</a>
+  </div>
+  <div class="footer-text">Liberty Market, Lahore &nbsp;&middot;&nbsp; +92 322 4963325 &nbsp;&middot;&nbsp; &copy; 2026 Outre Fashion. All rights reserved.</div>
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.getElementById('nav-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function sendToWhatsApp() {
+  var name    = document.getElementById('f-name').value.trim();
+  var phone   = document.getElementById('f-phone').value.trim();
+  var service = document.getElementById('f-service').value;
+  var date    = document.getElementById('f-date').value.trim();
+  var notes   = document.getElementById('f-notes').value.trim();
+
+  if (!name || !phone || !service) {
+    alert('Please fill in your name, phone number, and select a service.');
+    return;
+  }
+
+  var msg = "Hello Outre Fashion! I would like to book an appointment.\n\n"
+    + "Name: " + name + "\n"
+    + "Phone: " + phone + "\n"
+    + "Service: " + service + "\n"
+    + (date  ? "Preferred Date/Time: " + date + "\n" : "")
+    + (notes ? "Notes: " + notes : "");
+
+  window.open('https://wa.me/923224963325?text=' + encodeURIComponent(msg), '_blank');
+
+  document.getElementById('success-msg').style.display = 'block';
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-phone').value = '';
+  document.getElementById('f-service').value = '';
+  document.getElementById('f-date').value = '';
+  document.getElementById('f-notes').value = '';
+}
+</script>
+</body>
+</html>
